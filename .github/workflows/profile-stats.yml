@@ -47,15 +47,28 @@ jobs:
       - name: Refresh classic profile cards
         run: node scripts/update-profile-cards.mjs
 
+      # The branch requires signed commits. A commit made through the API with
+      # the workflow token is signed by GitHub; a plain git commit would be rejected.
       - name: Publish changed statistics
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
         run: |
-          git add README.md assets/pr-stats.json assets/github-stats.svg assets/top-languages.svg assets/trophies.svg
-          if git diff --cached --quiet; then
+          files=(README.md assets/pr-stats.json assets/github-stats.svg assets/top-languages.svg assets/trophies.svg)
+          if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
             exit 0
           fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh profile PR statistics'
-          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
+          # Files go through temp files, not arguments, to stay under the argument size limit.
+          for file in "${files[@]}"; do
+            jq -nc --arg path "$file" --rawfile contents <(base64 -w0 "$file") '{path: $path, contents: $contents}'
+          done > "$RUNNER_TEMP/additions.jsonl"
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg oid "$(git rev-parse HEAD)" \
+            --slurpfile additions "$RUNNER_TEMP/additions.jsonl" '{
+              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { url } } }",
+              variables: {input: {
+                branch: {repositoryNameWithOwner: $repo, branchName: $branch},
+                message: {headline: "Refresh profile PR statistics"},
+                expectedHeadOid: $oid,
+                fileChanges: {additions: $additions}
+              }}
+            }' | gh api graphql --input -
