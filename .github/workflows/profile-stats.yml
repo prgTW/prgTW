@@ -1,0 +1,61 @@
+name: Refresh profile statistics
+
+# SECURITY: never add pull_request or pull_request_target triggers here.
+# This workflow holds PROFILE_STATS_TOKEN, and those triggers would run
+# code from a pull request with access to it.
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/update-profile-stats.mjs
+      - scripts/update-profile-cards.mjs
+      - .github/workflows/profile-stats.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'prgTW/prgTW'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out profile
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      # The token is passed only to this step. Do not echo it, and review
+      # every change to scripts/ and this file before merging: they run with it.
+      - name: Refresh aggregate statistics
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo '::error::Add PROFILE_STATS_TOKEN with read access to your private PRs. The existing snapshot is preserved.'
+            exit 1
+          fi
+          node scripts/update-profile-stats.mjs
+
+      - name: Refresh classic profile cards
+        run: node scripts/update-profile-cards.mjs
+
+      - name: Publish changed statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add README.md assets/pr-stats.json assets/github-stats.svg assets/top-languages.svg assets/trophies.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh profile PR statistics'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
