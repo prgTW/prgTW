@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Request counts only: no PR titles, repository names, or private URLs.
+// Runs with PROFILE_STATS_TOKEN: do not log, print, or send it anywhere.
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';

@@ -1,5 +1,8 @@
 name: Refresh profile statistics
 
+# SECURITY: never add pull_request or pull_request_target triggers here.
+# This workflow holds PROFILE_STATS_TOKEN, and those triggers would run
+# code from a pull request with access to it.
 on:
   schedule:
     - cron: '23 6 * * *'
@@ -29,6 +32,8 @@ jobs:
         with:
           persist-credentials: false
 
+      # The token is passed only to this step. Do not echo it, and review
+      # every change to scripts/ and this file before merging: they run with it.
       - name: Refresh aggregate statistics
         env:
           GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
