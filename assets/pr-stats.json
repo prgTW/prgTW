@@ -1,0 +1,15 @@
+{
+  "username": "prgTW",
+  "updated": "2026-11-28",
+  "year": 2026,
+  "windowStart": "2026-10-30",
+  "scope": "Public and accessible private repositories",
+  "counts": {
+    "merged": 4418,
+    "created": 5188,
+    "reviewed": 4479,
+    "mergedYear": 1440,
+    "mergedRecent": 279,
+    "open": 46
+  }
+}
