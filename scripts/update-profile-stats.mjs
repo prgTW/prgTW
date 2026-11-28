@@ -113,8 +113,10 @@ async function main() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch(() => {
+  main().catch(error => {
     console.error('Profile statistics refresh failed. Check token identity, private access, API availability, and lifetime count coverage.');
+    // Validation messages and gh's first stderr line never contain the token.
+    console.error(`Reason: ${error.stderr ? String(error.stderr).split('\n')[0] : error.message}`);
     process.exitCode = 1;
   });
 }
