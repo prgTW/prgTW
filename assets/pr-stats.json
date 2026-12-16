@@ -5,11 +5,11 @@
   "windowStart": "2026-11-17",
   "scope": "Public and accessible private repositories",
   "counts": {
-    "merged": 4546,
-    "created": 5320,
+    "merged": 4555,
+    "created": 5327,
     "reviewed": 4492,
-    "mergedYear": 1571,
-    "mergedRecent": 232,
-    "open": 41
+    "mergedYear": 1580,
+    "mergedRecent": 241,
+    "open": 37
   }
 }
