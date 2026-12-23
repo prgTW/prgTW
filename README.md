@@ -6,9 +6,9 @@
 ![GitHub trophies](./assets/trophies.svg)
 
 <!-- profile-stats:start -->
-<!-- Updated 2026-12-22 UTC -->
-![PRs merged: 4,635](https://img.shields.io/badge/PRs%20merged-4%2C635-bd93f9?style=flat-square&labelColor=282a36)
-![Merged in 2026: 1,660](https://img.shields.io/badge/Merged%20in%202026-1%2C660-50fa7b?style=flat-square&labelColor=282a36)
-![Merged last 30 days: 274](https://img.shields.io/badge/Merged%20last%2030%20days-274-8be9fd?style=flat-square&labelColor=282a36)
-![PRs reviewed: 4,509](https://img.shields.io/badge/PRs%20reviewed-4%2C509-ffb86c?style=flat-square&labelColor=282a36)
+<!-- Updated 2026-12-23 UTC -->
+![PRs merged: 4,641](https://img.shields.io/badge/PRs%20merged-4%2C641-bd93f9?style=flat-square&labelColor=282a36)
+![Merged in 2026: 1,666](https://img.shields.io/badge/Merged%20in%202026-1%2C666-50fa7b?style=flat-square&labelColor=282a36)
+![Merged last 30 days: 268](https://img.shields.io/badge/Merged%20last%2030%20days-268-8be9fd?style=flat-square&labelColor=282a36)
+![PRs reviewed: 4,515](https://img.shields.io/badge/PRs%20reviewed-4%2C515-ffb86c?style=flat-square&labelColor=282a36)
 <!-- profile-stats:end -->
